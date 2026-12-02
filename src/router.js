@@ -60,6 +60,14 @@ export function createRouter({ routes, notFoundRoute, outlet, renderLoadError, o
     } catch (error) {
       if (token !== renderToken) return;
       console.error(error);
+      // A chunk from a previous deployment can be requested by a cached page.
+      // Reload once to pick up the current build before showing an error.
+      if (!sessionStorage.getItem('vyrnn:chunk-reload')) {
+        sessionStorage.setItem('vyrnn:chunk-reload', '1');
+        window.location.reload();
+        return;
+      }
+      sessionStorage.removeItem('vyrnn:chunk-reload');
       current?.unmount?.();
       current = null;
       outlet.replaceChildren(renderLoadError());

@@ -1,3 +1,11 @@
+## v1.5.1 - Logo, theme-aware mark and fixes
+
+- New logo (`public/logo-full.png`, `public/logo-mark.png`): a transparent mask generated from the supplied artwork. It is drawn with the theme text color, so the V and wordmark are white in dark theme and black in light theme. Used in the sidebar, the top bar (mark only) and the loading screen.
+- Entrance animation of the blocks runs only on the first view (`.is-first` on the outlet, removed 1.6 s after first render). Previously it also ran on every navigation, which combined with the view transition looked like a repeated animation.
+- Failed route chunk load: the router reloads the page once per session before showing the load error, so a stale chunk from a previous deployment is replaced by the current build.
+
+Verification: unit tests 185/185. Bundle with code splitting built with esbuild. Checked in Chromium at 1280px dark and light and at 390px dark. Not performed: `vite build`, live deployment, physical device.
+
 # vyrnn progress
 
 ## v1.5 - Motion and loading screen

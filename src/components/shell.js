@@ -8,8 +8,7 @@ function createBrand(className) {
   return el(
     'a',
     { class: `brand ${className}`, href: '/', 'aria-label': 'vyrnn' },
-    el('span', { class: 'brand__mark', 'aria-hidden': 'true' }),
-    el('span', { class: 'brand__name' }, 'vyrnn'),
+    el('span', { class: `logo-mask ${className.includes('sidebar') ? 'logo-mask--full' : 'logo-mask--mark'}`, 'aria-hidden': 'true' }),
   );
 }
 

@@ -27,6 +27,7 @@ async function bootstrap() {
   root.replaceChildren(shell.element);
   applyTranslations(shell.element);
   initScrambleObserver(shell.outlet);
+  shell.outlet.classList.add('is-first');
   initSpotlight();
 
   let activeRoute = null;
@@ -43,6 +44,8 @@ async function bootstrap() {
       }),
     onRouteChange(route, pathname) {
       finishBoot();
+      // The staggered entrance belongs to the first view only.
+      setTimeout(() => shell.outlet.classList.remove('is-first'), 1600);
       activeRoute = route;
       shell.setActive(pathname);
       updateDocumentTitle(route);
