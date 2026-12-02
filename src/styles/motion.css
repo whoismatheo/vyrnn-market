@@ -15,13 +15,13 @@
   mask-image: url('/logo-full.png');
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  -webkit-mask-position: left center;
-  mask-position: left center;
+  -webkit-mask-position: center;
+  mask-position: center;
   -webkit-mask-size: contain;
   mask-size: contain;
 }
 
-.logo-mask--full { width: 128px; height: 42px; }
+.logo-mask--full { width: 128px; aspect-ratio: 780 / 636; }
 .logo-mask--mark {
   -webkit-mask-image: url('/logo-mark.png');
   mask-image: url('/logo-mark.png');
@@ -29,13 +29,16 @@
   height: 26px;
 }
 
-.brand--sidebar .logo-mask--full { width: 140px; height: 46px; }
+.brand--sidebar .logo-mask--full { width: 140px; }
 .brand--topbar .logo-mask--mark { width: 26px; height: 26px; }
-.brand--topbar .logo-mask--full { width: 110px; height: 36px; }
+.brand--topbar .logo-mask--full { width: 96px; }
 
 /* ---------- Loading screen ---------- */
 #boot {
   position: fixed;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
   inset: 0;
   z-index: 1000;
   display: grid;
@@ -66,8 +69,8 @@
 }
 
 .boot__logo {
-  width: 220px;
-  height: 74px;
+  width: min(220px, 60vw);
+  aspect-ratio: 780 / 636;
   animation: boot-assemble 1.05s var(--ease) both;
 }
 
@@ -91,8 +94,8 @@
 @keyframes boot-assemble {
   from {
     opacity: 0;
-    transform: rotate(-150deg) scale(0.35);
-    filter: blur(12px);
+    transform: translate3d(0, 10px, 0) scale(0.96);
+    filter: blur(10px);
   }
   to {
     opacity: 1;
@@ -171,6 +174,24 @@
     clip-path: inset(0 0 0 0 round 18px);
     transform: none;
     filter: none;
+  }
+}
+
+/* ---------- Figures stay inside their cards ---------- */
+.stat,
+.stat__value {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.stat__value {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .stat__value {
+    font-size: 1.2rem;
   }
 }
 

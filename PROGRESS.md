@@ -1,3 +1,11 @@
+## v1.5.2 - Loading screen and responsive fixes
+
+- Loading screen no longer wobbles: the entrance rises and blurs in place without rotation.
+- Logo centered in the loading screen. The mask keeps the artwork's 780:636 ratio and is centered in its box, so it no longer sits left in a box of different proportions. The sidebar and top bar use the same rule.
+- Figures in stat cards wrap inside the card (`overflow-wrap: anywhere`) and use a smaller size below 520 px, so long values such as "72,67 mil M US$" stay inside the card.
+
+Verification: unit tests 185/185. Bundle with code splitting built with esbuild. Loader logo measured at 195 px center on a 390 px viewport. Stat-card overflow was not reproduced in the sandbox (no market data loads there); the fix is CSS-only and should be confirmed on the device.
+
 ## v1.5.1 - Logo, theme-aware mark and fixes
 
 - New logo (`public/logo-full.png`, `public/logo-mark.png`): a transparent mask generated from the supplied artwork. It is drawn with the theme text color, so the V and wordmark are white in dark theme and black in light theme. Used in the sidebar, the top bar (mark only) and the loading screen.
