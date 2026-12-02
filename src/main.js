@@ -1,4 +1,7 @@
 import { createShell } from './components/shell.js';
+import { finishBoot } from './motion/boot.js';
+import { initScrambleObserver } from './motion/scramble.js';
+import { initSpotlight } from './motion/spotlight.js';
 import { createStateMessage } from './components/state-message.js';
 import { applyTranslations, initI18n, onLanguageChange, t } from './i18n/index.js';
 import { createRouter } from './router.js';
@@ -15,6 +18,7 @@ async function bootstrap() {
     await initI18n();
   } catch (error) {
     console.error(error);
+    finishBoot();
     root.textContent = 'vyrnn could not start. Reload the page to try again.';
     return;
   }
@@ -22,6 +26,8 @@ async function bootstrap() {
   const shell = createShell({ routes });
   root.replaceChildren(shell.element);
   applyTranslations(shell.element);
+  initScrambleObserver(shell.outlet);
+  initSpotlight();
 
   let activeRoute = null;
 
@@ -36,6 +42,7 @@ async function bootstrap() {
         action: { label: t('common.retry'), onClick: () => window.location.reload() },
       }),
     onRouteChange(route, pathname) {
+      finishBoot();
       activeRoute = route;
       shell.setActive(pathname);
       updateDocumentTitle(route);

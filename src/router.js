@@ -39,11 +39,15 @@ function setTitle(title) {
   document.title = title ? `${title} - vyrnn` : 'vyrnn';
 }
 
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 export function createRouter({ routes, notFoundRoute, outlet, renderLoadError, onRouteChange }) {
   let current = null;
   let renderToken = 0;
 
-  async function render({ resetScroll }) {
+  async function render({ resetScroll, transition = false }) {
     const token = ++renderToken;
     const { pathname, search } = window.location;
     const match = matchRoute(routes, pathname);
@@ -64,17 +68,29 @@ export function createRouter({ routes, notFoundRoute, outlet, renderLoadError, o
     }
     if (token !== renderToken) return;
 
-    current?.unmount?.();
-    outlet.replaceChildren();
-    const unmount = view.mount(outlet, {
-      params,
-      query: new URLSearchParams(search),
-      navigate,
-      replace: replaceUrl,
-      from: window.history.state?.from ?? null,
-      setTitle,
-    });
-    current = { route, unmount };
+    const swap = () => {
+      current?.unmount?.();
+      outlet.replaceChildren();
+      const unmount = view.mount(outlet, {
+        params,
+        query: new URLSearchParams(search),
+        navigate,
+        replace: replaceUrl,
+        from: window.history.state?.from ?? null,
+        setTitle,
+      });
+      current = { route, unmount };
+    };
+
+    if (transition && document.startViewTransition && !prefersReducedMotion()) {
+      // Cross-page morph; the per-element entrance is switched off for this swap.
+      const root = document.documentElement;
+      root.classList.add('vt-navigating');
+      const transitionHandle = document.startViewTransition(swap);
+      transitionHandle.finished.finally(() => root.classList.remove('vt-navigating'));
+    } else {
+      swap();
+    }
 
     onRouteChange(route, pathname);
     if (resetScroll) {
@@ -87,7 +103,7 @@ export function createRouter({ routes, notFoundRoute, outlet, renderLoadError, o
     const url = new URL(target, window.location.origin);
     if (url.pathname + url.search === window.location.pathname + window.location.search) return;
     window.history.pushState({ from: window.location.pathname + window.location.search }, '', url.pathname + url.search + url.hash);
-    render({ resetScroll: true });
+    render({ resetScroll: true, transition: true });
   }
 
   function handleClick(event) {
@@ -109,7 +125,7 @@ export function createRouter({ routes, notFoundRoute, outlet, renderLoadError, o
   function start() {
     window.history.scrollRestoration = 'manual';
     document.addEventListener('click', handleClick);
-    window.addEventListener('popstate', () => render({ resetScroll: true }));
+    window.addEventListener('popstate', () => render({ resetScroll: true, transition: true }));
     return render({ resetScroll: false });
   }
 

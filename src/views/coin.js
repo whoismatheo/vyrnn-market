@@ -58,7 +58,7 @@ function createHead(coin) {
     el(
       'div',
       { class: 'detail-price' },
-      el('span', { class: 'detail-price__value' }, formatPrice(coin.price, locale)),
+      el('span', { class: 'detail-price__value', 'data-scramble': '' }, formatPrice(coin.price, locale)),
       createChangeBadge(coin.change24h, locale, { large: true }),
       el('span', { class: 'detail-price__label' }, t('detail.last24h')),
     ),

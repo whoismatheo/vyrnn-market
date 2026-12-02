@@ -1,5 +1,38 @@
 # vyrnn progress
 
+## v1.5 - Motion and loading screen
+
+Status: implemented and unit tested. Browser checks on a stubbed build are listed under Verification.
+
+### Implemented
+
+- Loading screen (`index.html`, `#boot`): the overlay is markup and CSS, so it paints before any JavaScript runs. The mark assembles from a rotated, defocused state, the wordmark rises letter by letter from a mask, a chrome hairline sweeps beneath, and the mark's sheen loops. It stays for at least 1.1 s (`BOOT_MIN_MS` in `src/motion/boot.js`) and lifts away once the first view has rendered. A failed start also dismisses it.
+- Page transitions: navigation and back/forward use the View Transitions API when the browser supports it. The outgoing page blurs and lifts; the incoming page is revealed by a clip from its top edge. Browsers without support, and reduced motion, fall back to an instant swap.
+- Entrance of each view block: sections rise in a short stagger with a top-edge clip reveal. Disabled during navigation so the view transition is the only motion there.
+- Decoded figures: values marked `data-scramble` (overview stat cards, the coin detail price) resolve from random glyphs into the real text, left to right. A mutation observer decodes figures that arrive later from the API, once each.
+- Sparkline draw-on: every trend line draws in on its own short delay.
+- Glass spotlight: panels and stat cards carry a soft light that follows the pointer (mouse and pen only). Its strength is a token, brighter in light theme.
+
+### Files
+
+Added: `src/motion/boot.js`, `src/motion/scramble.js`, `src/motion/spotlight.js`, `src/styles/motion.css`.
+
+Changed: `index.html` (loader markup), `src/main.js`, `src/router.js` (transition option, swap wrapped for `startViewTransition`), `src/components/sparkline.js`, `src/components/stat-card.js`, `src/views/coin.js` (one attribute), `src/styles/main.css`, `package.json` (1.5.0).
+
+### Notes
+
+- Motion uses only `transform`, `opacity`, `clip-path` and `filter`, no layout properties.
+- Inline styles are set through CSSOM only, because the CSP has `style-src 'self'`.
+- Every animation respects `prefers-reduced-motion` (global rule in `base.css`, plus JavaScript checks in the decode and transition code).
+
+### Verification
+
+- Unit tests (`npm test`, Node 22): 185 passed, 0 failed.
+- esbuild bundled the JavaScript and stylesheet without errors. Not a `vite build`: the sandbox has no network to install Vite 8.
+- Browser (Chromium, Playwright) against the bundle with the API stubbed as unavailable: loader visible at 450 ms and removed after the minimum time; navigation to Markets changed the URL and cleared the transition class; no page errors. The only console errors were the expected 503s from the stubbed API. Real figure decoding was not observed because no API data loaded in the sandbox.
+
+Not performed: `vite build`, `vite dev`, live CoinGecko data, a visual pass on the real data, and a run on a physical phone.
+
 ## v1.4 - Market screener and theme system
 
 Status: first complete delivery. Implemented and unit tested. Browser verification is recorded at the end of this section; items not listed as executed were not run.

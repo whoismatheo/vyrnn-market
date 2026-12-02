@@ -3,6 +3,7 @@ import { svg } from '../utils/dom.js';
 const WIDTH = 100;
 const HEIGHT = 32;
 const INSET = 2;
+const MAX_DELAY_MS = 380;
 
 export function createSparkline(values) {
   const min = Math.min(...values);
@@ -19,7 +20,7 @@ export function createSparkline(values) {
 
   const direction = values[last] > values[0] ? 'up' : values[last] < values[0] ? 'down' : 'flat';
 
-  return svg(
+  const node = svg(
     'svg',
     {
       class: 'sparkline',
@@ -29,6 +30,9 @@ export function createSparkline(values) {
       'aria-hidden': 'true',
       focusable: 'false',
     },
-    svg('path', { d: path, fill: 'none', 'vector-effect': 'non-scaling-stroke' }),
+    svg('path', { d: path, fill: 'none', pathLength: '1', 'vector-effect': 'non-scaling-stroke' }),
   );
+  // Each line draws in on its own beat. Set through CSSOM, which the CSP allows.
+  node.style.setProperty('--spark-delay', `${Math.round(Math.random() * MAX_DELAY_MS)}ms`);
+  return node;
 }
