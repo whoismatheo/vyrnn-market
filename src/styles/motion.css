@@ -239,3 +239,14 @@
 @keyframes spark-draw {
   to { stroke-dashoffset: 0; }
 }
+
+/* ---------- Icon-rail sidebar (below 1280 px): only the mark ---------- */
+@media (max-width: 1199px) {
+  .brand--sidebar .logo-mask--full {
+    width: 30px;
+    height: 30px;
+    aspect-ratio: auto;
+    -webkit-mask-image: url('/logo-mark.png');
+    mask-image: url('/logo-mark.png');
+  }
+}

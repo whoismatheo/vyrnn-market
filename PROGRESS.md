@@ -1,3 +1,9 @@
+## v1.5.3 - Sidebar logo size
+
+- The full logo in the sidebar was 140 px wide inside the icon rail (below 1200 px), where the sidebar is 72 px. It overflowed over the page. Below 1200 px the sidebar now shows only the mark (30 px). From 1200 px, where the sidebar is 240 px, the full logo returns.
+
+Verification: unit tests 185/185. Measured logo box at 390, 1000 and 1200 px: 0 (hidden, mobile top bar shows the mark), 30 px rail mark, 140 px full logo.
+
 ## v1.5.2 - Loading screen and responsive fixes
 
 - Loading screen no longer wobbles: the entrance rises and blurs in place without rotation.
